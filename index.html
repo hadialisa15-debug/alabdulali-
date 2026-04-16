@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>مركز علي العبدالعلي للتسويق</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #eee;
+}
+
+/* الهيدر */
+.header {
+  background: green;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  font-size: 20px;
+}
+
+.header small {
+  font-size: 12px;
+}
+
+/* القائمة */
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px;
+  background: #ddd;
+}
+
+.nav button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background: green;
+  color: white;
+  cursor: pointer;
+}
+
+.nav input {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+}
+
+/* الصفحات */
+.page {
+  display: none;
+  padding: 20px;
+}
+
+.active {
+  display: block;
+}
+
+/* العناوين */
+.title {
+  text-align: center;
+  color: green;
+}
+
+/* الشبكة */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+}
+
+/* الأقسام */
+.box {
+  background: #bbb;
+  height: 80px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* المنتجات */
+.product {
+  background: #bbb;
+  height: 150px;
+  border-radius: 5px;
+  text-align: center;
+  padding-top: 20px;
+  cursor: pointer;
+}
+
+/* صورة مكبرة */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal img {
+  width: 300px;
+  border-radius: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- الهيدر -->
+<div class="header">
+  مركز علي العبدالعلي للتسويق<br>
+  <small>AL ABDULALI</small>
+</div>
+
+<!-- القائمة -->
+<div class="nav">
+  <button onclick="showPage('home')">الرئيسية</button>
+  <button onclick="showPage('products')">المنتجات</button>
+  <input placeholder="بحث...">
+</div>
+
+<!-- الصفحة الرئيسية -->
+<div id="home" class="page active">
+  <h2 class="title">مرحبًا 👋</h2>
+</div>
+
+<!-- صفحة المنتجات -->
+<div id="products" class="page">
+
+  <h1 class="title">الأقسام</h1>
+
+  <!-- الأقسام -->
+  <div id="categories" class="grid">
+    <div class="box" onclick="openCategory()">مشروبات</div>
+    <div class="box">سناكات</div>
+    <div class="box">ألبان</div>
+    <div class="box">خبز</div>
+    <div class="box">منظفات</div>
+  </div>
+
+  <!-- المنتجات -->
+  <div id="items" style="display:none;">
+    <h1 class="title">المنتجات</h1>
+
+    <button onclick="backToCategories()">رجوع</button>
+
+    <div class="grid">
+      <div class="product" onclick="openImage('https://via.placeholder.com/300')">
+        ماء<br>1 ريال
+      </div>
+
+      <div class="product" onclick="openImage('https://via.placeholder.com/300')">
+        عصير<br>2 ريال
+      </div>
+
+      <div class="product" onclick="openImage('https://via.placeholder.com/300')">
+        بيبسي<br>3 ريال
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- الصورة المكبرة -->
+<div id="modal" class="modal" onclick="closeImage()">
+  <img id="modalImg">
+</div>
+
+<script>
+
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(page).classList.add('active');
+}
+
+function openCategory() {
+  document.getElementById('categories').style.display = 'none';
+  document.getElementById('items').style.display = 'block';
+}
+
+function backToCategories() {
+  document.getElementById('categories').style.display = 'grid';
+  document.getElementById('items').style.display = 'none';
+}
+
+function openImage(src) {
+  document.getElementById('modal').style.display = 'flex';
+  document.getElementById('modalImg').src = src;
+}
+
+function closeImage() {
+  document.getElementById('modal').style.display = 'none';
+}
+
+</script>
+
+</body>
+</html>
